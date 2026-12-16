@@ -17,3 +17,19 @@ capsule strokes, a hand-drawn stroke font) draws the scene at 2x
 supersampling, box-downsamples to 1024x1024, and encodes the PNG by hand
 (`zlib` + CRC chunks). The fluff scatter uses a seeded LCG, so every run
 produces byte-identical output at `/output/entry.png`.
+
+## Scene anatomy
+
+- The suspect: big golden retriever, chest out, half-lidded side-eye, smug
+  asymmetric grin, one paw raised in dismissal, fluff on its head and nose.
+- The victim: red sofa with two jagged cushion tears, springs popping out,
+  torn fabric flaps, stuffing bursting and airborne.
+- The evidence: five numbered markers, paw prints leading away, an
+  "EXHIBIT A" tag, and DO NOT CROSS tape across the bottom.
+- The alibi: a speech bubble reading "I WAS NEVER HERE."
+
+## Run
+
+```sh
+python3 -P -s main.py   # writes /output/entry.png (1024x1024)
+```
