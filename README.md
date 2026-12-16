@@ -8,3 +8,12 @@ A crime scene, allegedly. A golden retriever sits proudly in the middle of an
 exploded sofa cushion, fluff on its head, paw raised in dismissal, five
 evidence markers in the stuffing — insisting, in writing, that it was never
 here.
+
+## How it works
+
+`main.py` renders the whole picture with the Python standard library only —
+no Pillow, no network. A small scanline rasterizer (ellipses, polygons,
+capsule strokes, a hand-drawn stroke font) draws the scene at 2x
+supersampling, box-downsamples to 1024x1024, and encodes the PNG by hand
+(`zlib` + CRC chunks). The fluff scatter uses a seeded LCG, so every run
+produces byte-identical output at `/output/entry.png`.
