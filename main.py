@@ -319,12 +319,9 @@ def draw():
              (706, 472), (668, 512), (640, 456)]
     poly_o(tear2, HOLE, 7)
     # springs popping out
-    for sx, sy, ln in ((300, 430, 120), (380, 480, 96), (712, 440, 104)):
-        pts = []
-        for i in range(13):
-            pts.append((sx + i * ln / 12, sy + (16 if i % 2 else -16)))
-        polyline(pts, 7, GREY)
-        polyline(pts, 3, (210, 216, 222))
+    for sx, sy in ((322, 452), (700, 446)):
+        for i in range(4):  # coil rings poking out of the tears
+            arc(sx + i * 26, sy, 15, 22, 0, math.tau, 6, GREY)
     # torn fabric flaps hanging from the tears
     poly_o([(252, 500), (318, 548), (286, 612), (238, 566)], SOFA_D, 6)
     poly_o([(706, 472), (776, 492), (748, 556), (700, 524)], SOFA_D, 6)
@@ -370,6 +367,8 @@ def draw():
     # raised dismissive paw (right leg bent up)
     poly_o([(586, 620), (700, 556), (748, 600), (646, 700), (592, 700)],
            GOLD, 8)
+    ellipse(628, 664, 52, 46, GOLD)   # smooth the elbow joint
+    arc(628, 664, 52, 46, math.pi * 0.15, math.pi * 0.85, 7, INK)
     ellipse_o(738, 572, 56, 62, GOLD_L, 8)
     ellipse(738, 588, 26, 20, PINK)
     for dx, dy in ((-34, -34), (-12, -46), (12, -46), (34, -34)):
@@ -393,25 +392,25 @@ def draw():
     ellipse_o(512, 478, 92, 66, CREAM, 7)
     ellipse_o(512, 440, 40, 28, BLACK, 5)
     ellipse(498, 430, 13, 8, (120, 110, 108))
-    # smug asymmetric mouth + tiny tongue tip
-    arc(512, 478, 52, 34, math.pi * 0.08, math.pi * 0.72, 8, INK)
-    line(564, 492, 592, 478, 8, INK)
-    poly_o([(528, 512), (562, 512), (556, 546), (534, 546)], PINK, 5)
+    # smug asymmetric mouth, one corner hooked up in denial
+    arc(512, 476, 58, 36, math.pi * 0.05, math.pi * 0.78, 9, INK)
+    line(570, 490, 602, 468, 9, INK)
+    disc(602, 468, 6, INK)
     # eyes: half-lidded, side-eye away from the wreckage
     for ex in (442, 582):
         ellipse_o(ex, 386, 34, 30, WHITE, 6)
-        disc(ex - 13, 390, 15, BLACK)
-        disc(ex - 18, 384, 5, WHITE)
+        disc(ex - 17, 392, 15, BLACK)
+        disc(ex - 22, 386, 5, WHITE)
         # heavy innocent lid
         poly([(ex - 36, 372), (ex + 36, 372), (ex + 30, 352), (ex - 30, 352)],
              GOLD)
         arc(ex, 382, 36, 30, math.pi * 1.08, math.pi * 1.92, 8, INK)
-    # raised innocent brows
-    arc(442, 338, 40, 22, math.pi * 1.1, math.pi * 1.9, 9, GOLD_D)
-    arc(582, 338, 40, 22, math.pi * 1.1, math.pi * 1.9, 9, GOLD_D)
-    # blush
-    ellipse(402, 462, 30, 16, (246, 178, 140))
-    ellipse(622, 462, 30, 16, (246, 178, 140))
+    # raised innocent brows, one cocked higher than the other
+    arc(442, 344, 40, 20, math.pi * 1.1, math.pi * 1.9, 9, GOLD_D)
+    arc(582, 324, 42, 24, math.pi * 1.08, math.pi * 1.92, 10, GOLD_D)
+    # faint blush only
+    ellipse(402, 462, 22, 11, (246, 190, 152))
+    ellipse(622, 462, 22, 11, (246, 190, 152))
     # incriminating fluff: on head, on nose, on raised paw
     fluff_cluster(512, 262, 46, rng, 8)
     fluff_cluster(552, 424, 22, rng, 5)
@@ -426,6 +425,16 @@ def draw():
         x = rng.between(30, 994)
         y = rng.between(700, 990)
         fluff_cluster(x, y, rng.between(13, 30), rng, 5)
+    # torn red fabric scraps mixed into the stuffing (not bath foam)
+    for sx, sy, a in ((196, 884, 0.4), (356, 952, -0.3), (668, 948, 0.2),
+                      (842, 884, -0.5), (512, 900, 0.1), (120, 806, 0.7),
+                      (900, 800, -0.7)):
+        ca, sa = math.cos(a), math.sin(a)
+        pts = [(sx + dx * ca - dy * sa, sy + dx * sa + dy * ca)
+               for dx, dy in ((-34, 12), (0, -20), (36, 8), (12, 22),
+                              (-14, 20))]
+        poly_o(pts, SOFA, 5)
+        polyline([pts[0], pts[2]], 4, SOFA_L)
     # paw prints leading away from the sofa
     for x, y, a in ((300, 952, -0.5), (392, 916, -0.4), (640, 916, 0.4),
                     (736, 954, 0.5)):
